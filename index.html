@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="description" content="Hanqi Hemchee Zhong — Cornell senior focused on global brand strategy, luxury marketing, public relations and licensing.">
+  <title>Hanqi Hemchee Zhong — Brand Strategy & Fashion</title>
+  <style>
+    :root {
+      --paper: #f6f4ef;
+      --ink: #171816;
+      --muted: #656761;
+      --line: #c9c9c2;
+      --blue: #3154f5;
+      --coral: #ff715b;
+      --lime: #d9f36b;
+      --purple: #bba7fa;
+      --max: 1320px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.55; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(calc(100% - 48px), var(--max)); margin: 0 auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(246,244,239,.94); backdrop-filter: blur(14px); }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 26px; }
+    .wordmark { font-weight: 800; letter-spacing: -.04em; text-decoration: none; white-space: nowrap; }
+    .nav-links { display: flex; gap: clamp(14px, 3vw, 38px); align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 700; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--blue); }
+    .nav-contact { border: 1px solid var(--ink); border-radius: 999px; padding: 9px 16px; color: var(--ink) !important; }
+    .nav-contact:hover { background: var(--lime); border-color: var(--lime); }
+    .hero { padding: clamp(42px, 8vw, 100px) 0 70px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(270px, .7fr); gap: clamp(34px, 7vw, 100px); align-items: end; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 24px; color: var(--muted); font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; display: inline-block; width: 28px; height: 3px; background: var(--coral); }
+    h1 { max-width: 850px; margin: 0; font-size: clamp(3.5rem, 9.2vw, 8.3rem); line-height: .84; letter-spacing: -.09em; font-weight: 900; }
+    h1 span { display: block; color: var(--blue); }
+    .hero-summary { max-width: 650px; margin: 32px 0 0; font-size: clamp(1.15rem, 2.2vw, 1.55rem); line-height: 1.35; letter-spacing: -.025em; }
+    .hero-summary strong { font-weight: 800; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .button { min-height: 46px; display: inline-flex; align-items: center; justify-content: center; padding: 0 19px; border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; font-size: .9rem; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); background: var(--lime); }
+    .button.primary { color: white; background: var(--ink); }
+    .button.primary:hover { color: var(--ink); background: var(--lime); }
+    .portrait-card { position: relative; width: min(100%, 390px); justify-self: end; transform: rotate(2deg); }
+    .portrait-frame { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border: 1px solid var(--ink); background: var(--purple); }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+    .portrait-fallback { position: absolute; inset: 0; display: none; place-items: center; background: radial-gradient(circle at 70% 20%, #fff7 0 8%, transparent 8.5%), linear-gradient(145deg, var(--purple), #7589ff 60%, var(--coral)); color: var(--ink); text-align: center; }
+    .portrait-fallback b { display: block; font-size: clamp(4rem, 9vw, 7rem); line-height: .85; letter-spacing: -.1em; }
+    .portrait-fallback span { display: block; margin-top: 16px; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .portrait-frame.image-missing img { display: none; }
+    .portrait-frame.image-missing .portrait-fallback { display: grid; }
+    .portrait-caption { display: flex; justify-content: space-between; gap: 15px; padding-top: 12px; font-size: .73rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .portrait-caption span:last-child { color: var(--muted); text-align: right; }
+    .ticker { overflow: hidden; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); background: var(--lime); }
+    .ticker-inner { display: flex; justify-content: space-between; gap: 22px; padding: 13px 0; font-size: .76rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+    .ticker-inner span::after { content: "✳"; margin-left: 22px; color: var(--blue); }
+    section { padding: clamp(70px, 10vw, 130px) 0; border-bottom: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; margin-bottom: 48px; }
+    .section-label { padding-top: 11px; color: var(--blue); font-size: .77rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .section-title { max-width: 900px; margin: 0; font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: .94; letter-spacing: -.075em; }
+    .about-grid { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; }
+    .about-note { padding-top: 8px; color: var(--muted); font-size: .9rem; }
+    .about-copy { max-width: 850px; margin: 0; font-size: clamp(1.4rem, 3vw, 2.5rem); line-height: 1.25; letter-spacing: -.04em; }
+    .about-copy em { color: var(--blue); font-style: normal; }
+    .experience-list { border-top: 1px solid var(--ink); }
+    .experience-item { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; padding: 28px 0 34px; border-bottom: 1px solid var(--line); }
+    .experience-date { color: var(--muted); font-size: .84rem; font-weight: 700; }
+    .experience-meta { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
+    .experience-meta h3 { margin: 0; font-size: clamp(1.35rem, 2.4vw, 2rem); line-height: 1.1; letter-spacing: -.05em; }
+    .role { margin: 7px 0 0; color: var(--blue); font-size: .95rem; font-weight: 800; }
+    .location { flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; background: #e4e3dd; color: #474943; font-size: .73rem; font-weight: 800; }
+    .experience-item ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 30px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .experience-item li { position: relative; padding-left: 18px; color: #42443f; font-size: .97rem; }
+    .experience-item li::before { position: absolute; left: 0; top: .63em; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); content: ""; }
+    .education-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .education-card { min-height: 240px; padding: clamp(22px, 4vw, 36px); border: 1px solid var(--ink); background: white; }
+    .education-card.primary-card { background: var(--purple); }
+    .education-card .card-kicker { margin: 0 0 40px; color: #4e504a; font-size: .74rem; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .education-card h3 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.7rem); line-height: 1; letter-spacing: -.065em; }
+    .education-card p { margin: 12px 0 0; color: #444640; }
+    .cert-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 28px; margin-top: 16px; padding: 24px 28px; background: var(--ink); color: white; }
+    .cert-row span { color: var(--lime); font-size: .75rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+    .cert-row p { margin: 0; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .skill { min-height: 56px; display: flex; align-items: center; padding: 13px 16px; border: 1px solid var(--ink); background: transparent; font-size: .94rem; font-weight: 800; transition: transform .2s ease, background .2s ease; }
+    .skill:nth-child(4n + 1):hover { background: var(--lime); }
+    .skill:nth-child(4n + 2):hover { background: var(--purple); }
+    .skill:nth-child(4n + 3):hover { background: var(--coral); }
+    .skill:nth-child(4n):hover { background: #d7e0ff; }
+    .skill:hover { transform: translateY(-3px); }
+    .contact-block { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 32px; padding: clamp(28px, 6vw, 70px); background: var(--blue); color: white; }
+    .contact-block h2 { max-width: 800px; margin: 0; font-size: clamp(3rem, 8vw, 7rem); line-height: .86; letter-spacing: -.085em; }
+    .contact-block p { max-width: 470px; margin: 22px 0 0; color: #e6eaff; font-size: 1.1rem; }
+    .contact-links { display: grid; gap: 12px; min-width: 235px; }
+    .contact-links a { padding: 14px 18px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; color: white; font-weight: 800; text-decoration: none; transition: color .2s ease, background .2s ease; }
+    .contact-links a:hover { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+    footer { padding: 25px 0; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; color: var(--muted); font-size: .8rem; }
+    .footer-row strong { color: var(--ink); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 3px solid var(--coral); outline-offset: 4px; }
+    @media (max-width: 800px) {
+      .wrap { width: min(calc(100% - 32px), var(--max)); }
+      .nav { min-height: 62px; }
+      .nav-links { gap: 13px; }
+      .nav-links a { font-size: .78rem; }
+      .nav-links a:nth-child(3) { display: none; }
+      .nav-contact { padding: 7px 12px; }
+      .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(190px, .8fr); gap: 24px; }
+      .portrait-card { width: min(100%, 310px); }
+      .section-head, .about-grid, .experience-item, .cert-row { grid-template-columns: 135px minmax(0, 1fr); gap: 20px; }
+      .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .contact-block { grid-template-columns: 1fr; }
+      .contact-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      html { scroll-padding-top: 74px; }
+      .wrap { width: min(calc(100% - 28px), var(--max)); }
+      .nav { align-items: flex-start; flex-direction: column; gap: 8px; padding: 13px 0; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 8px; }
+      .nav-links a, .nav-links a:nth-child(3) { display: inline; font-size: .72rem; }
+      .nav-contact { padding: 5px 10px; }
+      .hero { padding-top: 38px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      h1 { font-size: clamp(3.6rem, 17vw, 6rem); }
+      .hero-summary { margin-top: 24px; }
+      .portrait-card { width: min(77%, 330px); justify-self: center; }
+      .ticker-inner { justify-content: flex-start; gap: 24px; animation: marquee 26s linear infinite; }
+      .ticker-inner span { flex: 0 0 auto; }
+      @keyframes marquee { to { transform: translateX(-25%); } }
+      .section-head, .about-grid, .experience-item, .cert-row { grid-template-columns: 1fr; gap: 12px; }
+      .section-head { margin-bottom: 30px; }
+      .section-label { padding-top: 0; }
+      .experience-meta { display: block; }
+      .location { display: inline-block; margin-top: 10px; }
+      .experience-item ul { grid-template-columns: 1fr; gap: 10px; }
+      .education-grid { grid-template-columns: 1fr; }
+      .education-card { min-height: 205px; }
+      .education-card .card-kicker { margin-bottom: 30px; }
+      .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .skill { min-height: 52px; padding: 11px; font-size: .86rem; }
+      .contact-block { padding: 28px 20px; }
+      .contact-links { grid-template-columns: 1fr; }
+      .footer-row { flex-direction: column; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="wordmark" href="#home" aria-label="Hanqi Hemchee Zhong, home">H / HZ</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Cornell University · Class of 2027</p>
+          <h1 id="hero-title">Hanqi <span>Hemchee</span> Zhong</h1>
+          <p class="hero-summary"><strong>Brand strategy, fashion PR & licensing.</strong> I connect creative ideas with research, thoughtful execution, and a global perspective.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#experience">Explore my experience</a>
+            <a class="button" href="https://www.linkedin.com/in/hemcheezhong/" target="_blank" rel="noreferrer">LinkedIn profile</a>
+          </div>
+        </div>
+        <figure class="portrait-card">
+          <div class="portrait-frame" id="portrait-frame">
+            <img src="profile.JPG" alt="Portrait of Hanqi Hemchee Zhong" onerror="this.parentElement.classList.add('image-missing')">
+            <div class="portrait-fallback" aria-hidden="true"><div><b>H<br>H</b><span>Hemchee Zhong</span></div></div>
+          </div>
+          <figcaption class="portrait-caption"><span>Hanqi “Hemchee” Zhong</span><span>Ithaca · New York</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Areas of focus"><div class="ticker-inner wrap"><span>Global brand strategy</span><span>Luxury marketing</span><span>Fashion public relations</span><span>Licensing & IP</span><span>Global brand strategy</span></div></div>
+
+    <section id="about" class="wrap reveal">
+      <div class="section-head"><div class="section-label">01 / About</div><h2 class="section-title">Creative instinct.<br>Business perspective.</h2></div>
+      <div class="about-grid">
+        <div class="about-note">A little about how I work</div>
+        <p class="about-copy">I’m a senior studying Fashion Design and Management at Cornell, with a minor in Entrepreneurship. Across luxury fashion, fashion PR, and brand strategy, I bring together <em>research, storytelling, and cross-cultural communication</em> to help ideas move from insight to execution.</p>
+      </div>
+    </section>
+
+    <section id="experience" class="wrap reveal">
+      <div class="section-head"><div class="section-label">02 / Experience</div><h2 class="section-title">Work across<br>brands & culture.</h2></div>
+      <div class="experience-list">
+        <article class="experience-item">
+          <div class="experience-date">May 2026 — Aug 2026</div>
+          <div>
+            <div class="experience-meta"><div><h3>Osmund Charles Consulting</h3><p class="role">Brand Strategy & PR Intern</p></div><span class="location">New York, NY</span></div>
+            <ul><li>Analyzed pricing, wholesale strategy, positioning, and consumer trends across six fashion, jewelry, and beauty brands; translated findings into executive-ready recommendations.</li><li>Built Excel research tools tracking 500+ media, buyer, influencer, inventory, and sample records; supported gifting strategy and bilingual media research.</li></ul>
+          </div>
+        </article>
+        <article class="experience-item">
+          <div class="experience-date">May 2025 — Aug 2025</div>
+          <div>
+            <div class="experience-meta"><div><h3>Maison Margiela · OTB Group</h3><p class="role">Marketing & PR Intern</p></div><span class="location">Shanghai, China</span></div>
+            <ul><li>Supported campaign execution for a W Magazine Gala couture loan and a L’Oréal fragrance campaign, coordinating samples, approvals, stylists, and logistics.</li><li>Researched venues and luxury activations for a four-city exhibition program, and coordinated a five-person Xiaomi delegation visit with Paris and China teams.</li></ul>
+          </div>
+        </article>
+        <article class="experience-item">
+          <div class="experience-date">May 2024 — Aug 2024</div>
+          <div>
+            <div class="experience-meta"><div><h3>Comme Moi Fashion Co., Ltd.</h3><p class="role">Marketing Intern</p></div><span class="location">Shanghai, China</span></div>
+            <ul><li>Produced digital campaigns for the brand and its founder that generated more than one million organic views across Chinese social platforms.</li><li>Managed 200+ showroom samples and coordinated product pulls with fashion media, celebrity stylists, and editorial teams.</li></ul>
+          </div>
+        </article>
+        <article class="experience-item">
+          <div class="experience-date">2024 — Present</div>
+          <div>
+            <div class="experience-meta"><div><h3>Cornell Chinese Drama Society</h3><p class="role">Artistic Director & Production Lead</p></div><span class="location">Ithaca, NY</span></div>
+            <ul><li>Led 50+ cast and crew across direction, publicity, costume, lighting, makeup, and sound for full-length productions.</li><li>Secured official authorization to stage <em>Goodbye, Mr. Loser</em> for a Cornell audience of 400+.</li></ul>
+          </div>
+        </article>
+        <article class="experience-item">
+          <div class="experience-date">May 2024 — Aug 2025</div>
+          <div>
+            <div class="experience-meta"><div><h3>Media and Entertainment at Cornell</h3><p class="role">Head of Marketing & Publicity</p></div><span class="location">Ithaca, NY</span></div>
+            <ul><li>Led cross-platform marketing across WeChat, Rednote, TikTok, and Instagram, generating 1.5M+ views.</li><li>Coordinated a creative and editorial team of 15+ across content planning and campaign execution.</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="wrap reveal">
+      <div class="section-head"><div class="section-label">03 / Education</div><h2 class="section-title">Learning across<br>fashion & business.</h2></div>
+      <div class="education-grid">
+        <article class="education-card primary-card"><p class="card-kicker">Aug 2023 — May 2027 · Ithaca, NY</p><h3>Cornell University</h3><p>B.S. in Fashion Design and Management<br>Minor in Entrepreneurship<br>College of Human Ecology</p></article>
+        <article class="education-card"><p class="card-kicker">Jan 2026 — Apr 2026 · London, UK</p><h3>London College of Fashion</h3><p>Fashion Business Exchange Program<br>University of the Arts London</p></article>
+      </div>
+      <div class="cert-row"><span>Certification</span><p><strong>Inside LVMH Certificate</strong> · Creation & Branding; Retail & Customer Experience · Full marks</p></div>
+    </section>
+
+    <section id="skills" class="wrap reveal">
+      <div class="section-head"><div class="section-label">04 / Skills</div><h2 class="section-title">A considered<br>toolkit.</h2></div>
+      <div class="skills-grid" aria-label="Skills and areas of expertise">
+        <span class="skill">Brand strategy</span><span class="skill">Luxury marketing</span><span class="skill">Fashion PR</span><span class="skill">Licensing & IP fundamentals</span>
+        <span class="skill">Market research</span><span class="skill">Consumer insights</span><span class="skill">Editorial relations</span><span class="skill">E-commerce marketing</span>
+        <span class="skill">Product coordination</span><span class="skill">Contract review</span><span class="skill">Cross-functional approvals</span><span class="skill">Financial analysis</span>
+        <span class="skill">Excel · VLOOKUP & charts</span><span class="skill">PowerPoint</span><span class="skill">SQL</span><span class="skill">Adobe Creative Suite</span>
+        <span class="skill">Canva</span><span class="skill">Mandarin & English</span><span class="skill">Cantonese · Basic</span>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap reveal" aria-labelledby="contact-title">
+      <div class="contact-block">
+        <div><p class="eyebrow" style="color:#e6eaff">05 / Contact</p><h2 id="contact-title">Let’s start<br>a conversation.</h2><p>I’m interested in opportunities spanning brand strategy, luxury marketing, fashion PR, and licensing.</p></div>
+        <div class="contact-links"><a href="mailto:hz654@cornell.edu">hz654@cornell.edu</a><a href="https://www.linkedin.com/in/hemcheezhong/" target="_blank" rel="noreferrer">Connect on LinkedIn</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><div class="footer-row"><span><strong>Hanqi “Hemchee” Zhong</strong> · Cornell University</span><span>Made for the next chapter · Class of 2027</span></div></footer>
+  <script>
+    (() => {
+      const items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        items.forEach((item) => item.classList.add('is-visible'));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach((item) => observer.observe(item));
+    })();
+  </script>
+</body>
+</html>
